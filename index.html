@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>APX Xi Pre-Tryout Camp — March 14 & 15 · Calgary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #080808; --white: #f6f4ef; --green: #2ecc5a;
+      --green-dark: #1fa844; --grey: #141414; --border: #1e1e1e; --muted: #666;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+    .bar { background: var(--green); color: var(--black); text-align: center; padding: 12px 20px; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+    .bar span { opacity: 0.6; margin: 0 10px; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 80px; border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; }
+    .nav-logo em { color: var(--green); font-style: normal; }
+    .nav-cta { background: var(--green); color: var(--black); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 28px; border-radius: 4px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--green-dark); }
+
+    .hero { padding: 100px 80px 80px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; position: relative; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 0% 50%, rgba(46,204,90,0.07) 0%, transparent 60%); pointer-events: none; }
+
+    .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tag { display: inline-block; background: rgba(46,204,90,0.12); border: 1px solid rgba(46,204,90,0.25); color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; }
+    .tag-date { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #aaa; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; }
+
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 8vw, 120px); line-height: 0.88; letter-spacing: 1px; margin-bottom: 32px; }
+    .hero-title .accent { color: var(--green); }
+    .hero-body { font-size: 16px; line-height: 1.75; color: #999; max-width: 460px; margin-bottom: 44px; }
+    .hero-body strong { color: var(--white); font-weight: 500; }
+    .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .btn-primary { background: var(--green); color: var(--black); font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; padding: 18px 36px; border-radius: 5px; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .spots-left { font-size: 13px; color: var(--muted); }
+    .spots-left strong { color: #e8a020; }
+
+    .date-card { background: var(--grey); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .date-card-header { background: var(--green); padding: 20px 32px; display: flex; align-items: center; gap: 12px; }
+    .date-card-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--black); }
+    .date-card-body { padding: 32px; }
+    .date-row { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .date-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .date-day { background: rgba(46,204,90,0.1); border: 1px solid rgba(46,204,90,0.2); border-radius: 8px; width: 56px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+    .date-day .month { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); }
+    .date-day .num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--green); line-height: 1; }
+    .date-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .date-info p { font-size: 13px; color: var(--muted); }
+    .age-groups { margin-top: 28px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid var(--border); }
+    .age-groups p { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .age-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .age-pill { background: var(--black); border: 1px solid var(--border); border-radius: 100px; font-size: 12px; font-weight: 600; padding: 6px 14px; color: #ccc; }
+
+    .what { background: var(--white); color: var(--black); padding: 100px 80px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 14px; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 68px); line-height: 0.95; margin-bottom: 64px; }
+    .what-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .what-item { padding: 44px 36px; background: #eeebe4; transition: background 0.2s; }
+    .what-item:hover { background: var(--black); }
+    .what-item:hover .what-title { color: var(--green); }
+    .what-item:hover .what-text { color: #888; }
+    .what-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+    .what-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; margin-bottom: 10px; transition: color 0.2s; }
+    .what-text { font-size: 13px; line-height: 1.7; color: #555; transition: color 0.2s; }
+
+    .who { padding: 100px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; border-bottom: 1px solid var(--border); }
+    .who .section-label { color: var(--green); }
+    .who .section-title { color: var(--white); margin-bottom: 28px; }
+    .who > div > p { font-size: 15px; color: #888; line-height: 1.8; }
+    .who-list { display: flex; flex-direction: column; }
+    .who-row { display: flex; align-items: flex-start; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .who-row:first-child { border-top: 1px solid var(--border); }
+    .who-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--green); line-height: 1; flex-shrink: 0; width: 36px; }
+    .who-row h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .who-row p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .form-section { padding: 100px 80px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; }
+    .form-left .section-label { color: var(--green); }
+    .form-left .section-title { color: var(--white); margin-bottom: 28px; }
+    .form-left > p { font-size: 15px; color: #888; line-height: 1.8; margin-bottom: 40px; }
+    .trust-list { display: flex; flex-direction: column; gap: 14px; }
+    .trust-item { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #bbb; }
+    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+    .form-card { background: #0f0f0f; border: 1px solid var(--border); border-radius: 14px; padding: 48px 44px; }
+    .form-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 1px; margin-bottom: 6px; }
+    .form-card > p { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 8px; }
+    input, select, textarea { width: 100%; background: #181818; border: 1px solid #252525; border-radius: 6px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 13px 16px; outline: none; transition: border-color 0.2s, background 0.2s; appearance: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); background: #1e1e1e; }
+    input::placeholder, textarea::placeholder { color: #383838; }
+    select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
+    textarea { resize: none; min-height: 88px; }
+    .submit-btn { width: 100%; background: var(--green); color: var(--black); border: none; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 18px; cursor: pointer; margin-top: 10px; transition: background 0.2s, transform 0.15s; }
+    .submit-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .form-fine { font-size: 11px; color: #333; text-align: center; margin-top: 14px; line-height: 1.6; }
+
+    .success-msg { display: none; text-align: center; padding: 48px 24px; }
+    .success-msg.show { display: block; }
+    .success-icon { font-size: 60px; margin-bottom: 20px; display: block; }
+    .success-msg h3 { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--green); margin-bottom: 14px; letter-spacing: 1px; }
+    .success-msg p { font-size: 14px; color: #888; line-height: 1.8; }
+
+    footer { background: #040404; border-top: 1px solid var(--border); padding: 36px 80px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; }
+    .footer-logo em { color: var(--green); font-style: normal; }
+    footer p { font-size: 12px; color: #333; }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      nav { padding: 20px 28px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 28px 48px; gap: 48px; }
+      .what { padding: 80px 28px; }
+      .what-grid { grid-template-columns: 1fr 1fr; }
+      .who { grid-template-columns: 1fr; padding: 80px 28px; gap: 48px; }
+      .form-section { grid-template-columns: 1fr; padding: 80px 28px; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 36px 28px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 28px; }
+    }
+    @media (max-width: 600px) { .what-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="bar">⚽ APX Xi Pre-Tryout Camp <span>·</span> March 14 & 15 <span>·</span> Calgary, AB <span>·</span> Limited Spots</div>
+
+<nav>
+  <div class="nav-logo">APX <em>XI</em> Academy</div>
+  <a href="#register" class="nav-cta">Register Now →</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <span class="tag">Pre-Tryout Camp</span>
+      <span class="tag-date">Mar 14 & 15 · Calgary</span>
+    </div>
+    <h1 class="hero-title">Get<br>Tryout<br><span class="accent">Ready.</span></h1>
+    <p class="hero-body">
+      APX Xi Academy's <strong>Pre-Tryout Camp</strong> is a 2-day intensive designed to prepare young players for club soccer tryouts. Build the skills, confidence, and game-reading ability coaches are looking for — before you step on that field.
+    </p>
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">Secure My Spot →</a>
+      <p class="spots-left">⚠️ <strong>Spots are limited</strong> — register early</p>
+    </div>
+  </div>
+  <div class="date-card fade-in">
+    <div class="date-card-header"><span>📅</span><h3>Camp Dates</h3></div>
+    <div class="date-card-body">
+      <div class="date-row">
+        <div class="date-day"><span class="month">Mar</span><span class="num">14</span></div>
+        <div class="date-info"><h4>Day 1 — Friday, March 14</h4><p>Technical skills, ball mastery & 1v1 situations</p></div>
+      </div>
+      <div class="date-row">
+        <div class="date-day"><span class="month">Mar</span><span class="num">15</span></div>
+        <div class="date-info"><h4>Day 2 — Saturday, March 15</h4><p>Small-sided games, positioning & scrimmage</p></div>
+      </div>
+      <div class="age-groups">
+        <p>Age Groups</p>
+        <div class="age-pills">
+          <span class="age-pill">U8–U10</span>
+          <span class="age-pill">U11–U13</span>
+          <span class="age-pill">U14–U16</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="what">
+  <div class="section-label">What's Included</div>
+  <h2 class="section-title">Two Days That<br>Change The Game</h2>
+  <div class="what-grid">
+    <div class="what-item fade-in">
+      <span class="what-icon">⚡</span>
+      <div class="what-title">Technical Training</div>
+      <p class="what-text">Focused drills on first touch, dribbling, passing, and finishing — the fundamentals scouts and coaches watch for at tryouts.</p>
+    </div>
+    <div class="what-item fade-in">
+      <span class="what-icon">🧠</span>
+      <div class="what-title">Tactical Awareness</div>
+      <p class="what-text">Learn to read the game, position yourself, and make smart decisions under pressure — exactly what tryout coaches evaluate.</p>
+    </div>
+    <div class="what-item fade-in">
+      <span class="what-icon">🎯</span>
+      <div class="what-title">Tryout Simulation</div>
+      <p class="what-text">Practice in real game-like scenarios that mirror actual tryout formats so your child knows exactly what to expect.</p>
+    </div>
+    <div class="what-item fade-in">
+      <span class="what-icon">💪</span>
+      <div class="what-title">Confidence Building</div>
+      <p class="what-text">Our coaches build each player up — mentally and physically — so they walk into tryouts feeling prepared, not nervous.</p>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="fade-in">
+    <div class="section-label">Who Should Attend</div>
+    <h2 class="section-title">Is This Camp<br>Right For<br>Your Child?</h2>
+    <p>This camp is for players ages 6–16 preparing for club or rep soccer tryouts this spring. No matter the level — if they want to improve and compete, this camp is built for them.</p>
+  </div>
+  <div class="who-list fade-in">
+    <div class="who-row">
+      <div class="who-num">01</div>
+      <div><h4>Trying out for a club team this spring</h4><p>Get a competitive edge before you step onto that tryout field. Be ready, not surprised.</p></div>
+    </div>
+    <div class="who-row">
+      <div class="who-num">02</div>
+      <div><h4>Moving up from recreational to competitive</h4><p>Bridge the gap between house league and rep soccer with structured, high-level training.</p></div>
+    </div>
+    <div class="who-row">
+      <div class="who-num">03</div>
+      <div><h4>Wants to sharpen skills before the season</h4><p>Even without an upcoming tryout, this camp accelerates development and raises the ceiling.</p></div>
+    </div>
+    <div class="who-row">
+      <div class="who-num">04</div>
+      <div><h4>Ages 6–16, any experience level</h4><p>Sessions are grouped by age so every player trains with peers at the right level.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="register">
+  <div class="form-left fade-in">
+    <div class="section-label">Register Now</div>
+    <h2 class="section-title">Save Your<br>Spot Today</h2>
+    <p>Fill out the form and we'll confirm your registration with everything you need to know before March 14. Spots are limited — don't wait.</p>
+    <div class="trust-list">
+      <div class="trust-item"><div class="trust-dot"></div>Free to register — no payment required now</div>
+      <div class="trust-item"><div class="trust-dot"></div>All age groups welcome — U8 through U16</div>
+      <div class="trust-item"><div class="trust-dot"></div>Location & schedule sent upon confirmation</div>
+      <div class="trust-item"><div class="trust-dot"></div>Questions? We'll reach out personally</div>
+    </div>
+  </div>
+
+  <div class="form-card fade-in">
+    <div id="form-wrapper">
+      <h3>Register for the Camp</h3>
+      <p>March 14 & 15 · Calgary, AB · Takes 2 minutes</p>
+      <form id="apx-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parent First Name *</label>
+            <input type="text" name="parent_first" placeholder="Jane" required />
+          </div>
+          <div class="form-group">
+            <label>Parent Last Name *</label>
+            <input type="text" name="parent_last" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" placeholder="jane@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" placeholder="(403) 000-0000" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Child's Name *</label>
+            <input type="text" name="child_name" placeholder="First name" required />
+          </div>
+          <div class="form-group">
+            <label>Child's Age *</label>
+            <select name="child_age" required>
+              <option value="" disabled selected>Select age</option>
+              <option>6 years old (U8)</option>
+              <option>7 years old (U8)</option>
+              <option>8 years old (U10)</option>
+              <option>9 years old (U10)</option>
+              <option>10 years old (U10)</option>
+              <option>11 years old (U11)</option>
+              <option>12 years old (U13)</option>
+              <option>13 years old (U13)</option>
+              <option>14 years old (U14)</option>
+              <option>15 years old (U16)</option>
+              <option>16 years old (U16)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Current Experience Level *</label>
+          <select name="experience" required>
+            <option value="" disabled selected>Select level</option>
+            <option>Beginner — just starting out</option>
+            <option>Recreational — house league level</option>
+            <option>Competitive — played rep/club before</option>
+            <option>Advanced — high-level competitive play</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Which tryout are they preparing for? *</label>
+          <select name="tryout_target" required>
+            <option value="" disabled selected>Select one</option>
+            <option>Calgary Blizzard</option>
+            <option>FC Calgary</option>
+            <option>Calgary Foothills FC</option>
+            <option>Calgary United</option>
+            <option>Other club — to be confirmed</option>
+            <option>Not sure yet — just want to improve</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Which days can you attend? *</label>
+          <select name="availability" required>
+            <option value="" disabled selected>Select</option>
+            <option>Both days — March 14 & 15</option>
+            <option>Day 1 only — Friday March 14</option>
+            <option>Day 2 only — Saturday March 15</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How did you hear about us?</label>
+          <select name="source">
+            <option value="" disabled selected>Select one</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>Friend or family referral</option>
+            <option>Google search</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Anything else we should know?</label>
+          <textarea name="notes" placeholder="Injuries, goals, questions for the coaching staff..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Reserve My Spot →</button>
+        <p class="form-fine">Your info is private and will only be used to contact you about APX Xi Academy. No spam, ever.</p>
+      </form>
+    </div>
+    <div class="success-msg" id="success">
+      <span class="success-icon">🎉</span>
+      <h3>You're Registered!</h3>
+      <p>Thanks for signing up for the APX Xi Pre-Tryout Camp.<br><br>We'll be in touch shortly with your confirmation and everything you need to know before <strong style="color:#fff;">March 14</strong>.<br><br>Get ready to work. ⚽</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">APX <em>XI</em> Academy</div>
+  <p>© 2025 APX Xi Academy · Calgary, Alberta · Pre-Tryout Camp · March 14 & 15</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-wrapper').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+    document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
